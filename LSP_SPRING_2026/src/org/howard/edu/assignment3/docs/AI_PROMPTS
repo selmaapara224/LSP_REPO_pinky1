@@ -1,0 +1,294 @@
+***ME***: I am doing a java assignment that requires the use of an ai assistant. The instructions will list a few different things that I will need to paste here, to give a clear understanding of what is required. I will first paste the instructions, then everything else needed, based on the instructions
+
+***CHATGPT***: Sounds good—go ahead and paste the instructions first. I’ll follow along and help you step by step once I see everything.
+
+***ME***: pasted assignment instructions contents
+
+***CHATGPT***: Got it—this is clear. You’re essentially taking your Assignment 2 ETL pipeline and refactoring it into a more object-oriented design, while also documenting how AI helped you.
+Before we move forward, go ahead and paste the next pieces (likely your Assignment 2 code, requirements, or dataset). I’ll need those to give you specific, usable redesign suggestions.
+
+While you gather that, here’s what I’ll help you do:
+Once I see your code, I’ll guide you through:
+1. OO Redesign Plan
+Break your current program into meaningful classes (e.g., Reader, Transformer, Writer)
+Show how to apply:
+Encapsulation (private fields + getters/setters)
+Inheritance / Polymorphism (if appropriate—not forced)
+Clean separation of responsibilities
+2. Code Refactor
+Help rewrite your code into:
+Proper package: org.howard.edu.lsp.assignment3
+One public class per file
+Clean structure and naming
+3. Javadoc Support
+Generate Javadocs for your classes/methods (you’ll just review/edit)
+4. Reflection Paper (this is important for your grade)
+I’ll help you write a strong response covering:
+Differences between A2 vs A3
+How your design improved
+Where OO concepts appear in your code
+How you verified identical behavior
+5. AI_PROMPTS_A3.md
+I’ll help you reconstruct or format your prompts so you can submit them properly
+
+Go ahead and paste:
+Your Assignment 2 code (or main parts)
+Any specific ETL rules if they weren’t included already
+Once I see that, we’ll start designing your classes.
+
+***ME***: I will first paste the assignment 2 instructions, then the code
+
+***CHATGPT***: Perfect—that’s exactly the right order.
+Go ahead and paste the Assignment 2 instructions first, then your code. I’ll review both and help you map everything into a clean object-oriented design for Assignment 3.
+***ME***: *pasted the Assignment 2 instructions*
+
+***CHATGPT***: Great—this gives a complete, precise spec, which is exactly what we need to redesign your program properly.
+Here’s the key takeaway before we even look at your code:
+👉 Your Assignment 3 must behave identically to this spec
+(same transformations, skipping rules, rounding, output format, etc.)
+👉 The only thing that changes is the design (more object-oriented)
+
+🔧 What I’m Already Planning for Your Redesign
+Based on these instructions, a strong OO version will likely break your program into clear responsibilities like this:
+Core Classes (you will almost certainly need these)
+1. Product
+Represents one row of data
+Fields:
+productId
+name
+price
+category
+priceRange
+This is where encapsulation comes in
+
+2. ProductTransformer
+Handles ALL transformation rules:
+uppercase name
+discount logic
+premium category logic
+price range assignment
+This separates logic from data
+
+3. CSVReader
+Reads products.csv
+Handles:
+trimming
+parsing
+skipping invalid rows
+Returns a list of valid Product objects
+
+4. CSVWriter
+Writes transformed_products.csv
+Ensures:
+correct column order
+formatting (2 decimal places)
+
+5. ETLPipeline (main class)
+Coordinates everything:
+calls reader → transformer → writer
+tracks counts (read / transformed / skipped)
+prints summary
+
+🧠 Where OO Concepts Will Show Up (important for your reflection)
+You’ll be able to clearly say:
+Object → each Product
+Class → Product, CSVReader, etc.
+Encapsulation → private fields + getters/setters in Product
+Polymorphism (optional but nice):
+e.g., an interface like Transformer
+Inheritance (optional):
+not required, only if it makes sense
+
+⚠️ Important Constraints from the Assignment
+We must preserve:
+Exact transformation order
+Exact rounding (round-half-up)
+Exact skipping rules
+Exact output format
+Same file paths (data/...)
+Same behavior for:
+missing file
+empty file
+
+✅ Next Step
+Now paste your Assignment 2 code.
+Once I see it, I’ll:
+Break down what you already did
+Show you exactly how to refactor your specific code (not generic advice)
+Help you rewrite it into Assignment 3 format
+Generate Javadocs + reflection content based on your actual implementation
+Go ahead and paste it 👍
+
+***ME***: *pasted my code*
+
+Perfect—this is a solid Assignment 2 implementation 👍
+Now we can directly refactor your exact code into a clean Assignment 3 design.
+
+🔍 What You Did in Assignment 2 (Quick Analysis)
+Right now, everything is inside one class (ETLPipeline), which:
+Reads file ✅
+Validates rows ✅
+Transforms data ✅
+Writes output ✅
+Tracks summary ✅
+👉 This works—but it’s not object-oriented because:
+No separation of responsibilities
+No reusable objects
+Everything is procedural inside main
+
+🧱 Your Assignment 3 Design (Based on YOUR Code)
+We will split your logic into classes, not rewrite behavior.
+✅ Final Class Structure (you should implement this)
+1. Product.java
+Represents one row
+package org.howard.edu.lsp.assignment3;
+
+/**
+ * Represents a product record.
+ */
+public class Product {
+    private int productId;
+    private String name;
+    private double price;
+    private String category;
+    private String priceRange;
+
+    public Product(int productId, String name, double price, String category) {
+        this.productId = productId;
+        this.name = name;
+        this.price = price;
+        this.category = category;
+    }
+
+    // Getters and setters
+}
+
+👉 This introduces encapsulation
+
+2. CSVReader.java
+Handles extraction + validation
+This will contain your logic from:
+splitting rows
+trimming
+skipping invalid rows
+public class CSVReader {
+    public List<Product> readProducts(String filePath, int[] stats) {
+        // stats[0] = rowsRead
+        // stats[1] = rowsSkipped
+    }
+}
+
+👉 Your try/catch, parsing, and skip logic goes here
+
+3. ProductTransformer.java
+Handles ALL transformation logic
+This is where your transformation block goes:
+public class ProductTransformer {
+
+    public void transform(Product product) {
+        // uppercase name
+        // discount
+        // premium category
+        // price range
+        // rounding
+    }
+}
+
+👉 This isolates your transformation rules cleanly
+
+4. CSVWriter.java
+Handles writing output
+public class CSVWriter {
+    public void writeProducts(String filePath, List<Product> products) {
+        // write header
+        // write each product
+    }
+}
+
+
+5. ETLPipeline.java (Main)
+Now becomes very clean
+public class ETLPipeline {
+    public static void main(String[] args) {
+        // create reader, transformer, writer
+        // call methods
+        // print summary
+    }
+}
+
+
+🔁 How Your Existing Code Maps to New Classes
+Your Code Section
+New Class
+File reading
+CSVReader
+Row validation
+CSVReader
+Transform logic
+ProductTransformer
+Writing output
+CSVWriter
+Counters + summary
+ETLPipeline
+
+
+⚠️ Important Fixes (You Should Make)
+1. ❌ Bug in your current code
+You accidentally skip a line:
+line = reader.readLine(); // unnecessary
+while((line = reader.readLine()) != null)
+
+👉 This skips the first data row
+
+2. ❌ Incorrect blank row check
+int blankCheck = line.indexOf(",");
+if (blankCheck == 0)
+
+👉 This is unreliable
+✅ Replace with:
+if (line.trim().isEmpty())
+
+
+3. ❌ Summary typo
+You printed:
+Rows read: X
+Rows read: Y
+
+👉 Second one should be:
+Rows transformed
+
+
+4. ⚠️ File path mismatch
+Assignment says:
+data/products.csv
+
+But you used:
+src/data/products.csv
+
+👉 You MUST fix this for Assignment 3
+
+✍️ Reflection (You WILL need this)
+Here’s a strong idea you can later expand into your paper:
+Key Differences
+A2: One procedural class
+A3: Multiple classes with clear responsibilities
+Why A3 is More OO
+Uses objects (Product)
+Encapsulation (private fields)
+Separation of concerns
+Easier to maintain and extend
+
+🚀 Next Step
+I can now do one of two things for you:
+Option A (Recommended)
+👉 I walk you step-by-step writing each class
+(best if you want to understand it)
+Option B
+👉 I generate the full Assignment 3 code (ready to submit), including:
+All classes
+Javadocs
+Correct structure
+
+Just tell me
+“walk me through it” or “give full code”
+***ME***: *no response* 
