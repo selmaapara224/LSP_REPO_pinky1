@@ -1,9 +1,9 @@
-package org.howard.edu.assignment3;
+package org.howard.edu.lsp.assignment3;
 
 /**
  * takes products that were stored by CSVReader and transformed them with parameters given
  */
-
+ 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 

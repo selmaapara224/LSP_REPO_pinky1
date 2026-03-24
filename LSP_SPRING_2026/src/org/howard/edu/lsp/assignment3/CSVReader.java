@@ -1,9 +1,9 @@
-package org.howard.edu.assignment3;
+package org.howard.edu.lsp.assignment3;
 
 /**
  * Reads file and adds products to a list, skipping over lines that are invalid. Returns product list
  */
-
+ 
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;

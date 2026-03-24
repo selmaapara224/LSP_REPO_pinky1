@@ -1,17 +1,17 @@
-package org.howard.edu.assignment3;
+package org.howard.edu.lsp.assignment3;
 
 /**
  * @author Selma Apara
  * This is the main class that creates file reader/writer and ProductTransformer. It also call all methods needed, and prints a run summary.
  */
-
+ 
 import java.util.List;
 
 public class ETLPipeline {
 	public static void main(String[] args) {
 		
-		String inputFile = "src/data/products.csv";
-		String outputFile = "src/data/transformed_products.csv";
+		String inputFile = "data/products.csv";
+		String outputFile = "data/transformed_products.csv";
 		
 		int[] stats = new int[2]; // [0] = rowsRead, [1] = rowsSkipped
 		int rowsTransformed = 0;

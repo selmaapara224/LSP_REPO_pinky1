@@ -1,9 +1,9 @@
-package org.howard.edu.assignment3;
+package org.howard.edu.lsp.assignment3;
 
 /**
  * takes transformed product list and writes it to output file
  */
-
+ 
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
