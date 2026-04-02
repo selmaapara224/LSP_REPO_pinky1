@@ -1,0 +1,91 @@
+Class: Transponder
+
+Responsibilities:
+-knows aircraft type and flight data
+-broadcasts aircraft type and flight data
+-
+Collaborators (if any):
+-GroundStation
+- …
+
+Assumptions (if any):
+- …
+
+
+
+
+Class: GroundStation
+
+Responsibilities:
+-receives aircraft and flight data
+-unpacks aircraft and flight data
+-stores aircraft and flight data
+
+Collaborators (if any):
+- Transponder
+- ATCDatabase
+
+Assumptions (if any):
+- …
+
+
+
+
+Class: StationDisplay
+
+Responsibilities:
+-accesses stored aircraft and flight data
+-Displays data
+-updates displayed data every 10 seconds
+
+Collaborators (if any):
+- ATCDatabase
+- GroundStation
+
+Assumptions (if any):
+- …
+
+
+
+
+Class: ATCDatabase
+Responsibilities:
+-holds data
+-knows all aircraft and flight data
+-stays open for data retreival at all times
+
+Collaborators (if any):
+- GroundStation
+- SafetySystem
+
+Assumptions (if any):
+- …
+
+
+
+
+Class: Controller
+
+Responsibilities:
+-queries database for details on displayed planes
+Collaborators (if any):
+- ATCDatabase
+- …
+Assumptions (if any):
+- …
+
+
+
+
+Class: SafetySystem
+Responsibilities:
+-analyze information about aircraft and flight to detect dangerous situations
+-alerts of any danger
+
+Collaborators (if any):
+- ATCDatabase
+- 
+Assumptions (if any):
+- …
+
+
